@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NITRO ADDA — Official Digital Storefront</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            discord: {
+              bg: '#1e1f22',
+              card: '#2b2d31',
+              hover: '#35373c',
+              blurple: '#5865F2',
+              blurpleHover: '#4752C4',
+              green: '#23a559',
+              red: '#da373c',
+              yellow: '#f0b232',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #141517;
+      color: #f2f3f5;
+      background-image: radial-gradient(circle at 15% 15%, rgba(88, 101, 242, 0.12) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(235, 69, 158, 0.10) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+    .glass-panel {
+      background: rgba(43, 45, 49, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .neon-border {
+      box-shadow: 0 0 20px rgba(88, 101, 242, 0.25);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #1e1f22; }
+    ::-webkit-scrollbar-thumb { background: #4e5058; border-radius: 3px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-discord-blurple selection:text-white">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Owner -->
+      <div class="flex items-center gap-3 min-w-0">
+        <img id="navStoreLogo" src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" alt="Logo" class="w-10 h-10 rounded-xl object-cover border border-discord-blurple/50 shadow-md shrink-0 bg-discord-bg" />
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="navStoreName" class="font-display font-extrabold text-lg sm:text-xl tracking-wider text-white truncate">NITRO ADDA</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">VERIFIED</span>
+          </div>
+          <p class="text-[11px] text-gray-400 truncate">Owner: <span id="navOwnerName" class="text-indigo-400 font-semibold">MAXX420</span></p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a id="navDiscordLink" href="https://discord.com/channels/1412823195278381056/1414619620312219719" target="_blank" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#5865F2]/20 hover:bg-[#5865F2]/30 text-[#949cf7] text-xs font-semibold border border-[#5865F2]/40 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+          Discord Server
+        </a>
+
+        <!-- Cart Button -->
+        <button type="button" onclick="openCartDrawer()" class="relative inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-discord-card hover:bg-discord-hover border border-white/10 text-sm font-semibold transition cursor-pointer">
+          <span>🛒</span>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="cartCountBadge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-discord-blurple text-white">0</span>
+        </button>
+
+        <!-- Admin Button -->
+        <button type="button" onclick="openAdminAuth()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span>🔐</span>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Products Grid (ABOVE HERO BANNER AS REQUESTED) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+        <span>🔥</span> Available Products
+      </h3>
+      <span id="productCountLabel" class="text-xs text-gray-400">Loading products...</span>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Products injected dynamically -->
+    </div>
+  </main>
+
+  <!-- Hero / Info Banner (MOVED BELOW PRODUCTS & PUBLIC PROMO CODE REMOVED) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6">
+    <div class="glass-panel rounded-2xl p-6 sm:p-8 neon-border relative overflow-hidden">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-discord-blurple/20 border border-discord-blurple/40 text-xs font-semibold text-indigo-300 mb-3">
+          ⚡ Instant Delivery • 24/7 Automated Ticket & Webhook Support
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+          Premium Discord Nitro & Server Boosts
+        </h2>
+        <p class="text-gray-300 text-sm sm:text-base">
+          Apna product select karein, Gmail dalein, UPI QR se pay karein aur payment proof screenshot upload karke turant Discord ticket par delivery payein.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-white/10 text-center sm:flex sm:items-center sm:justify-between text-xs text-gray-400">
+    <p>© 2026 <span id="footerStoreName" class="text-white font-semibold">NITRO ADDA</span>. All rights reserved.</p>
+    <p class="mt-2 sm:mt-0">Managed & Owned by <span id="footerOwnerName" class="text-indigo-400 font-bold">MAXX420</span> • Instant Discord Delivery</p>
+  </footer>
+
+  <!-- ==================== SLIDE-OUT PENDING CART DRAWER ==================== -->
+  <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#1e1f22] border-l border-white/10 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-bold text-lg text-white">🛒 Pending Order Cart</h3>
+        <p class="text-xs text-gray-400">Manage items ya remove karein</p>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" class="p-2 rounded-lg bg-discord-card hover:bg-discord-hover text-gray-300">✕</button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <!-- Coupon Box inside Cart -->
+    <div class="p-4 bg-discord-card/70 border-t border-white/10 space-y-3">
+      <div>
+        <label class="block text-xs font-semibold text-gray-300 mb-1">🎟️ Discount Coupon Code</label>
+        <div class="flex gap-2">
+          <input id="cartCouponInput" type="text" placeholder="Paste coupon code..." class="flex-1 px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white uppercase focus:outline-none focus:border-discord-blurple" />
+          <button type="button" onclick="applyCartCoupon()" class="px-4 py-2 rounded-lg bg-discord-blurple hover:bg-discord-blurpleHover text-xs font-bold text-white transition">Apply</button>
+        </div>
+        <p id="cartCouponStatus" class="text-[11px] mt-1 text-gray-400"></p>
+      </div>
+
+      <div class="space-y-1 text-sm border-t border-white/10 pt-3">
+        <div class="flex justify-between text-gray-400">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="flex justify-between text-emerald-400">
+          <span>Coupon Discount</span>
+          <span id="cartDiscount">-₹0</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-white pt-1">
+          <span>Total Payable</span>
+          <span id="cartFinalTotal">₹0</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="clearCart()" class="px-3 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs font-bold transition">Clear All</button>
+        <button type="button" onclick="proceedCartToCheckout()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg transition">Checkout All →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 4-STEP CHECKOUT MODAL ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#1e1f22] border border-white/15 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <!-- Header -->
+      <div class="px-6 py-4 bg-discord-card border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-white text-base sm:text-lg" id="checkoutTitle">Complete Your Order</h3>
+          <p class="text-xs text-gray-400" id="checkoutStepSubtitle">Step 1 of 4 • Quantity & Discount</p>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300">✕</button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-gray-800 h-1.5">
+        <div id="checkoutProgressBar" class="bg-discord-blurple h-1.5 transition-all duration-300" style="width: 25%"></div>
+      </div>
+
+      <div class="p-6 max-h-[80vh] overflow-y-auto">
+        <!-- STEP 1: Quantity & Coupon -->
+        <div id="checkoutStep1" class="space-y-4">
+          <div id="checkoutItemsPreview" class="p-3.5 rounded-xl bg-discord-card border border-white/10 space-y-2"></div>
+
+          <!-- Single item quantity selector -->
+          <div id="directQtyBox" class="p-4 rounded-xl bg-discord-card/60 border border-white/10">
+            <label class="block text-xs font-semibold text-gray-300 mb-2">Kitna ID / Quantity chahiye?</label>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="changeDirectQty(-1)" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-lg">-</button>
+                <input id="directQtyInput" type="number" min="1" max="100" value="1" oninput="updateCheckoutTotals()" class="w-16 text-center py-1.5 rounded-lg bg-[#141517] border border-white/15 font-bold text-white" />
+                <button type="button" onclick="changeDirectQty(1)" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-lg">+</button>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="setDirectQty(1)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-discord-blurple text-xs font-semibold">1</button>
+                <button type="button" onclick="setDirectQty(2)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-discord-blurple text-xs font-semibold">2</button>
+                <button type="button" onclick="setDirectQty(5)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-discord-blurple text-xs font-semibold">5</button>
+                <button type="button" onclick="setDirectQty(10)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-discord-blurple text-xs font-semibold">10</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coupon Input -->
+          <div class="p-4 rounded-xl bg-discord-card/60 border border-white/10">
+            <label class="block text-xs font-semibold text-gray-300 mb-1.5">🎟️ Apply Discount Coupon (Optional)</label>
+            <div class="flex gap-2">
+              <input id="checkoutCouponInput" type="text" placeholder="Paste your coupon code..." class="flex-1 px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white uppercase focus:outline-none focus:border-discord-blurple" />
+              <button type="button" onclick="applyCheckoutCoupon()" class="px-4 py-2 rounded-lg bg-discord-blurple hover:bg-discord-blurpleHover text-xs font-bold text-white">Apply</button>
+            </div>
+            <p id="checkoutCouponMsg" class="text-xs mt-1.5 text-gray-400"></p>
+          </div>
+
+          <!-- Price Summary -->
+          <div class="p-4 rounded-xl bg-[#141517] border border-white/10 space-y-1.5 text-sm">
+            <div class="flex justify-between text-gray-400">
+              <span>Original Price</span>
+              <span id="coOriginalPrice">₹0</span>
+            </div>
+            <div class="flex justify-between text-emerald-400">
+              <span>Coupon Discount</span>
+              <span id="coDiscountPrice">-₹0</span>
+            </div>
+            <div class="flex justify-between text-lg font-extrabold text-white border-t border-white/10 pt-2">
+              <span>Final Amount</span>
+              <span id="coFinalPrice" class="text-emerald-400">₹0</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="goToCheckoutStep(2)" class="w-full py-3 rounded-xl bg-discord-blurple hover:bg-discord-blurpleHover text-white font-bold text-sm transition">
+            Next: Enter Gmail Address →
+          </button>
+        </div>
+
+        <!-- STEP 2: Strict Gmail Validation -->
+        <div id="checkoutStep2" class="space-y-4 hidden">
+          <div class="p-4 rounded-xl bg-discord-card border border-white/10">
+            <label class="block text-sm font-bold text-white mb-1">📧 Apna Valid Gmail Address Dalein</label>
+            <p class="text-xs text-gray-400 mb-3">Sirf <code class="text-indigo-400">@gmail.com</code> format hi accept hoga. Isi Gmail par aapki ID deliver hogi.</p>
+            <input id="customerGmailInput" type="email" placeholder="example@gmail.com" oninput="validateGmailLive()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141517] border border-white/15 text-sm text-white focus:outline-none focus:border-discord-blurple" />
+            <p id="gmailValidationMsg" class="text-xs mt-2 text-rose-400 hidden">❌ Please enter a valid @gmail.com address (e.g. yourname@gmail.com)</p>
+          </div>
+
+          <div class="flex gap-3">
+            <button type="button" onclick="goToCheckoutStep(1)" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold">← Back</button>
+            <button type="button" id="toStep3Btn" onclick="validateAndGoStep3()" class="flex-1 py-3 rounded-xl bg-discord-blurple hover:bg-discord-blurpleHover text-white font-bold text-sm transition">
+              Continue to UPI Payment →
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: UPI QR & Payment Proof Screenshot -->
+        <div id="checkoutStep3" class="space-y-4 hidden">
+          <div class="p-4 rounded-xl bg-discord-card border border-white/10 text-center space-y-3">
+            <p class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Scan QR or Pay on UPI ID</p>
+            <div class="bg-white p-3 rounded-xl inline-block mx-auto shadow-lg">
+              <img id="displayUpiQr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=nitroadda@upi&pn=NITRO%20ADDA" alt="UPI QR" class="w-44 h-44 object-contain" />
+            </div>
+            <div class="flex items-center justify-center gap-2 bg-[#141517] px-3 py-2 rounded-lg border border-white/10 max-w-xs mx-auto">
+              <span id="displayUpiId" class="text-sm font-mono font-bold text-emerald-400 select-all">nitroadda@upi</span>
+              <button type="button" onclick="copyUpiId()" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[11px] font-semibold">Copy</button>
+            </div>
+            <p class="text-sm font-bold text-white">Payable Amount: <span id="step3PayableAmount" class="text-emerald-400 text-lg">₹0</span></p>
+          </div>
+
+          <!-- Upload Payment Screenshot -->
+          <div class="p-4 rounded-xl bg-discord-card border border-white/10 space-y-2">
+            <label class="block text-xs font-bold text-white">📸 Upload Payment Proof Screenshot (Required)</label>
+            <input id="paymentProofInput" type="file" accept="image/*" onchange="previewPaymentProof(event)" class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-discord-blurple file:text-white hover:file:bg-discord-blurpleHover cursor-pointer" />
+            <div id="proofPreviewBox" class="hidden mt-2">
+              <img id="proofPreviewImg" src="" alt="Proof Preview" class="max-h-40 rounded-lg border border-white/20 mx-auto" />
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <button type="button" onclick="goToCheckoutStep(2)" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold">← Back</button>
+            <button type="button" id="submitOrderBtn" onclick="submitFinalOrder()" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition">
+              Submit Payment & Generate Ticket 🚀
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Success + Auto Discord Ticket -->
+        <div id="checkoutStep4" class="space-y-4 hidden text-center">
+          <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl mx-auto">✅</div>
+          <div>
+            <h4 class="text-lg font-extrabold text-white">Order Submitted Successfully!</h4>
+            <p class="text-xs text-gray-400 mt-1">Aapka payment proof & Gmail admin ke Discord webhook par bhej diya gaya hai.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#141517] border border-white/10 text-left text-xs font-mono text-gray-300 space-y-1" id="ticketSummaryBox"></div>
+
+          <div class="space-y-2 pt-2">
+            <button type="button" onclick="copyTicketSummary()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">
+              📋 Copy Ticket Details
+            </button>
+            <a id="openDiscordTicketBtn" href="https://discord.com/channels/1412823195278381056/1414619620312219719" target="_blank" class="block w-full py-3 rounded-xl bg-discord-blurple hover:bg-discord-blurpleHover text-white font-bold text-sm shadow-lg transition">
+              🎫 Open Discord Server & Create Ticket →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PASSWORD GATE MODAL ==================== -->
+  <div id="adminAuthModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#1e1f22] border border-white/15 rounded-2xl w-full max-w-sm p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-white text-lg">🔐 Admin Panel Access</h3>
+        <button type="button" onclick="closeAdminAuth()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400">✕</button>
+      </div>
+      <p class="text-xs text-gray-400">Sirf store owner hi password daal kar Admin Panel khol sakta hai.</p>
+      <input id="adminPasswordInput" type="password" placeholder="Enter Admin Password" onkeydown="if(event.key==='Enter') verifyAdminPassword()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141517] border border-white/15 text-sm text-white focus:outline-none focus:border-rose-500" />
+      <p id="adminAuthError" class="text-xs text-rose-400 hidden">❌ Galat password! Access denied.</p>
+      <button type="button" onclick="verifyAdminPassword()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition cursor-pointer">
+        Unlock Admin Panel
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FULL ADMIN DASHBOARD MODAL ==================== -->
+  <div id="adminDashboardModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-[#1e1f22] border border-white/15 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Top Bar -->
+      <div class="px-5 py-4 bg-discord-card border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚙️</span>
+          <div>
+            <h3 class="font-bold text-white text-base sm:text-lg">NITRO ADDA — Admin Control Panel</h3>
+            <p class="text-[11px] text-gray-400">Manage Products, Photos, Prices, Coupons, Orders & Discord Webhook</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 text-xs font-bold border border-rose-500/30">Lock & Exit</button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex border-b border-white/10 bg-[#18191c] px-4 overflow-x-auto">
+        <button type="button" onclick="switchAdminTab('products')" id="tabBtn-products" class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-discord-blurple text-white whitespace-nowrap">📦 Products & Prices</button>
+        <button type="button" onclick="switchAdminTab('coupons')" id="tabBtn-coupons" class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap">🎟️ Discount Coupons</button>
+        <button type="button" onclick="switchAdminTab('orders')" id="tabBtn-orders" class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap">🧾 Customer Orders</button>
+        <button type="button" onclick="switchAdminTab('settings')" id="tabBtn-settings" class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap">🛠️ Store & Webhook Settings</button>
+      </div>
+
+      <!-- Admin Tab Content -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-6">
+
+        <!-- TAB 1: PRODUCTS -->
+        <div id="adminTab-products" class="space-y-5">
+          <!-- Add / Edit Product Form -->
+          <div class="p-4 rounded-xl bg-discord-card border border-white/10 space-y-3">
+            <h4 class="font-bold text-sm text-white" id="productFormTitle">➕ Add New Product</h4>
+            <input type="hidden" id="editProductId" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">Product Name</label>
+                <input id="prodNameInput" type="text" placeholder="e.g. Discord Nitro Boost 1M" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">Price (₹ INR)</label>
+                <input id="prodPriceInput" type="number" placeholder="349" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">Tag / Badge</label>
+                <input id="prodBadgeInput" type="text" placeholder="INSTANT / HOT" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">Description</label>
+                <input id="prodDescInput" type="text" placeholder="1 Month Nitro with 2 Server Boosts..." class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-400 mb-1">Product Photo (Gallery Upload ya Image URL)</label>
+                <div class="flex gap-2">
+                  <input id="prodImgFile" type="file" accept="image/*" onchange="handleProductImageUpload(event)" class="w-1/2 text-xs text-gray-300 file:py-1.5 file:px-2.5 file:rounded file:border-0 file:bg-discord-blurple file:text-white" />
+                  <input id="prodImgUrl" type="text" placeholder="Or paste image URL" class="w-1/2 px-2.5 py-1.5 rounded-lg bg-[#141517] border border-white/15 text-xs text-white" />
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="saveProduct()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">💾 Save Product</button>
+              <button type="button" onclick="resetProductForm()" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold">Reset</button>
+            </div>
+          </div>
+
+          <!-- Existing Products List -->
+          <div id="adminProductsList" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- TAB 2: DISCOUNT COUPONS -->
+        <div id="adminTab-coupons" class="space-y-5 hidden">
+          <div class="p-5 rounded-xl bg-discord-card border border-white/10 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-bold text-white text-base">🎟️ Private Coupon Name & Range Control</h4>
+                <p class="text-xs text-gray-400">Jo coupon prefix naam aap yahan save aur Active rakhenge, sirf wahi code (e.g. MAXX10 se MAXX200) discount dega. Website par public me nahi dikhega.</p>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="couponActiveToggle" type="checkbox" checked class="w-4 h-4 accent-emerald-500" />
+                <span class="text-xs font-bold text-emerald-400">Coupon Active</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Coupon Prefix Name</label>
+                <input id="adminCouponPrefix" type="text" placeholder="MAXX" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm font-bold text-white uppercase" />
+                <p class="text-[11px] text-gray-400 mt-1">Example: <span class="text-indigo-400">MAXX</span> rakhne par MAXX10, MAXX50 chalega.</p>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Minimum Discount (₹)</label>
+                <input id="adminCouponMin" type="number" value="10" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Maximum Discount (₹)</label>
+                <input id="adminCouponMax" type="number" value="200" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+            </div>
+
+            <button type="button" onclick="saveCouponSettings()" class="px-5 py-2.5 rounded-xl bg-discord-blurple hover:bg-discord-blurpleHover text-white text-xs font-bold">
+              💾 Save & Activate Coupon Rule
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: CUSTOMER ORDERS -->
+        <div id="adminTab-orders" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-white text-sm">🧾 Submitted Customer Orders & Payment Proofs</h4>
+            <button type="button" onclick="clearAllOrders()" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 text-xs font-bold">Clear History</button>
+          </div>
+          <div id="adminOrdersList" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 4: STORE & WEBHOOK SETTINGS -->
+        <div id="adminTab-settings" class="space-y-4 hidden">
+          <div class="p-5 rounded-xl bg-discord-card border border-white/10 space-y-4">
+            <h4 class="font-bold text-white text-base">🛠️ Store Branding, Payment & Discord Webhook</h4>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-gray-300 mb-1">Website Name</label>
+                <input id="setStoreName" type="text" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-300 mb-1">Owner Name</label>
+                <input id="setOwnerName" type="text" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-300 mb-1">Website Logo (Upload ya URL)</label>
+                <div class="flex gap-2">
+                  <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="w-1/2 text-xs text-gray-300 file:py-1.5 file:px-2 file:rounded file:border-0 file:bg-discord-blurple file:text-white" />
+                  <input id="setStoreLogoUrl" type="text" class="w-1/2 px-2.5 py-1.5 rounded-lg bg-[#141517] border border-white/15 text-xs text-white" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-gray-300 mb-1">Discord Server / Ticket Channel URL</label>
+                <input id="setDiscordUrl" type="text" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-300 mb-1">Your UPI ID</label>
+                <input id="setUpiId" type="text" class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-white/15 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-gray-300 mb-1">Custom UPI QR Image (Optional Upload/URL)</label>
+                <div class="flex gap-2">
+                  <input type="file" accept="image/*" onchange="handleQrUpload(event)" class="w-1/2 text-xs text-gray-300 file:py-1.5 file:px-2 file:rounded file:border-0 file:bg-discord-blurple file:text-white" />
+                  <input id="setQrUrl" type="text" placeholder="Auto-generated if empty" class="w-1/2 px-2.5 py-1.5 rounded-lg bg-[#141517] border border-white/15 text-xs text-white" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-indigo-300 mb-1">🔔 Discord Webhook URL (Har order ka instant notification + screenshot pane ke liye)</label>
+              <input id="setWebhookUrl" type="text" placeholder="https://discord.com/api/webhooks/..." class="w-full px-3 py-2 rounded-lg bg-[#141517] border border-indigo-500/40 text-sm text-white" />
+            </div>
+
+            <button type="button" onclick="saveStoreSettings()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+              💾 Save All Store Settings
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-3 rounded-xl bg-[#2b2d31] border border-white/15 text-white text-xs sm:text-sm font-semibold shadow-2xl"></div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const ADMIN_PASS = "rahu@8021";
+    const STORAGE_KEYS = {
+      SETTINGS: 'nitro_adda_settings_v3',
+      PRODUCTS: 'nitro_adda_products_v3',
+      COUPON: 'nitro_adda_coupon_v3',
+      CART: 'nitro_adda_cart_v3',
+      ORDERS: 'nitro_adda_orders_v3'
+    };
+
+    const defaultSettings = {
+      storeName: "NITRO ADDA",
+      ownerName: "MAXX420",
+      storeLogo: "https://cdn-icons-png.flaticon.com/512/5968/5968756.png",
+      discordUrl: "https://discord.com/channels/1412823195278381056/1414619620312219719",
+      upiId: "nitroadda@upi",
+      qrUrl: "",
+      webhookUrl: ""
+    };
+
+    const defaultProducts = [
+      {
+        id: 'prod-1',
+        name: 'Discord Nitro Boost (1 Month)',
+        price: 349,
+        badge: 'BESTSELLER',
+        desc: 'Full Nitro with 2 Server Boosts, HD Streaming, Custom Emojis & 500MB Uploads.',
+        image: 'https://assets-global.website-files.com/6257adef93867e50d84d30e2/636e0a6a49cf127bf92de1e2_icon_clyde_blurple_RGB.png'
+      },
+      {
+        id: 'prod-2',
+        name: 'Discord Nitro Basic (1 Month)',
+        price: 149,
+        badge: 'BUDGET',
+        desc: 'Custom Emojis anywhere, Nitro Badge & 50MB file uploads at lowest price.',
+        image: 'https://cdn-icons-png.flaticon.com/512/5968/5968756.png'
+      },
+      {
+        id: 'prod-3',
+        name: '14x Server Boosts (1 Month)',
+        price: 499,
+        badge: 'LEVEL 3 PERKS',
+        desc: 'Instant Level 3 boost for your Discord server with custom vanity URL & 1080p audio.',
+        image: 'https://cdn-icons-png.flaticon.com/512/3670/3670157.png'
+      }
+    ];
+
+    const defaultCoupon = {
+      active: true,
+      prefix: "MAXX",
+      minDiscount: 10,
+      maxDiscount: 200
+    };
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let settings = safeLoad(STORAGE_KEYS.SETTINGS, defaultSettings);
+    let products = safeLoad(STORAGE_KEYS.PRODUCTS, defaultProducts);
+    let couponConfig = safeLoad(STORAGE_KEYS.COUPON, defaultCoupon);
+    let cart = safeLoad(STORAGE_KEYS.CART, []);
+    let orders = safeLoad(STORAGE_KEYS.ORDERS, []);
+
+    let appliedCartCoupon = null;
+    let checkoutMode = 'direct';
+    let directProduct = null;
+    let appliedCheckoutCoupon = null;
+    let paymentProofBase64 = "";
+    let lastGeneratedTicketText = "";
+
+    // ==================== HELPERS ====================
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function saveAllData() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+        localStorage.setItem(STORAGE_KEYS.COUPON, JSON.stringify(couponConfig));
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+      } catch (e) {
+        console.warn("Storage quota warning:", e);
+      }
+    }
+
+    // ==================== RENDER STOREFRONT ====================
+    function renderStoreBranding() {
+      document.title = `${settings.storeName} — Official Storefront`;
+      document.getElementById('navStoreName').textContent = settings.storeName;
+      document.getElementById('footerStoreName').textContent = settings.storeName;
+      document.getElementById('navOwnerName').textContent = settings.ownerName;
+      document.getElementById('footerOwnerName').textContent = settings.ownerName;
+      document.getElementById('navStoreLogo').src = settings.storeLogo;
+      document.getElementById('navDiscordLink').href = settings.discordUrl;
+      document.getElementById('openDiscordTicketBtn').href = settings.discordUrl;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      document.getElementById('productCountLabel').textContent = `${products.length} item(s) available`;
+
+      grid.innerHTML = products.map(p => `
+        <div class="glass-panel rounded-2xl overflow-hidden flex flex-col justify-between border border-white/10 hover:border-discord-blurple/60 transition group">
+          <div>
+            <div class="relative h-48 bg-[#18191c] overflow-hidden flex items-center justify-center">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-discord-blurple text-white shadow">${p.badge}</span>` : ''}
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-xl text-sm font-black bg-black/80 text-emerald-400 border border-emerald-500/30">₹${p.price}</span>
+            </div>
+            <div class="p-5">
+              <h4 class="font-bold text-base sm:text-lg text-white mb-1">${p.name}</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">${p.desc || 'Instant automated delivery via Discord ticket.'}</p>
+            </div>
+          </div>
+
+          <!-- BUY, CART & DISCOUNT COUPON OPTIONS (NO PUBLIC COUPON NAME SHOWN) -->
+          <div class="px-5 pb-5 pt-2 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="startDirectBuy('${p.id}')" class="py-2.5 px-3 rounded-xl bg-discord-blurple hover:bg-discord-blurpleHover text-white text-xs sm:text-sm font-bold shadow transition">
+                ⚡ BUY NOW
+              </button>
+              <button type="button" onclick="addToCart('${p.id}')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-bold border border-white/10 transition">
+                🛒 ADD CART
+              </button>
+            </div>
+            <button type="button" onclick="startDirectBuy('${p.id}', true)" class="w-full py-2 px-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold transition">
+              🎟️ Apply Discount Coupon
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== DYNAMIC COUPON VALIDATOR ====================
+    function validateCouponCode(rawCode, subtotal) {
+      if (!couponConfig.active || !couponConfig.prefix) {
+        return { valid: false, message: '❌ Abhi koi coupon active nahi hai.' };
+      }
+      const code = (rawCode || '').trim().toUpperCase();
+      const prefix = couponConfig.prefix.trim().toUpperCase();
+
+      if (!code.startsWith(prefix)) {
+        return { valid: false, message: '❌ Invalid coupon code!' };
+      }
+
+      const numPart = code.slice(prefix.length);
+      if (!/^\d+$/.test(numPart)) {
+        return { valid: false, message: '❌ Invalid coupon code format!' };
+      }
+
+      const amount = parseInt(numPart, 10);
+      if (amount < couponConfig.minDiscount || amount > couponConfig.maxDiscount) {
+        return { valid: false, message: '❌ Coupon limit exceeded ya invalid hai!' };
+      }
+
+      const actualDiscount = Math.min(amount, Math.max(0, subtotal - 1));
+      return {
+        valid: true,
+        code,
+        discount: actualDiscount,
+        message: `✅ Coupon "${code}" applied! ₹${actualDiscount} discount mila.`
+      };
+    }
+
+    // ==================== CART SYSTEM ====================
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find(c => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: prod.price, image: prod.image, qty: 1 });
+      }
+      saveAllData();
+      updateCartUI();
+      showToast(`🛒 "${prod.name}" cart mein add ho gaya!`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find(c => c.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== productId);
+      }
+      saveAllData();
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(c => c.id !== productId);
+      saveAllData();
+      updateCartUI();
+      showToast('🗑️ Item cart se remove kar diya gaya.');
+    }
+
+    function clearCart() {
+      cart = [];
+      appliedCartCoupon = null;
+      document.getElementById('cartCouponInput').value = '';
+      document.getElementById('cartCouponStatus').textContent = '';
+      saveAllData();
+      updateCartUI();
+    }
+
+    function applyCartCoupon() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      if (subtotal <= 0) {
+        showToast('Pehle cart mein product add karein!');
+        return;
+      }
+      const code = document.getElementById('cartCouponInput').value;
+      const res = validateCouponCode(code, subtotal);
+      const statusEl = document.getElementById('cartCouponStatus');
+      statusEl.textContent = res.message;
+      statusEl.className = `text-[11px] mt-1 ${res.valid ? 'text-emerald-400' : 'text-rose-400'}`;
+      appliedCartCoupon = res.valid ? res : null;
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartCountBadge').textContent = totalItems;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center text-gray-400 text-sm py-12">Aapka cart abhi khaali hai 🛒</div>`;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="p-3 rounded-xl bg-discord-card border border-white/10 flex items-center justify-between gap-3">
+            <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover bg-black" />
+            <div class="flex-1 min-w-0">
+              <h5 class="text-xs sm:text-sm font-bold text-white truncate">${item.name}</h5>
+              <p class="text-xs text-emerald-400 font-semibold">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</p>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">-</button>
+                <span class="text-xs font-bold">${item.qty}</span>
+                <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded bg-white/10 hover:bg-white/20 text-xs font-bold">+</button>
+              </div>
+            </div>
+            <button type="button" onclick="removeFromCart('${item.id}')" title="Remove item" class="p-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-400 text-xs font-bold">🗑️</button>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      let discount = 0;
+      if (appliedCartCoupon && subtotal > 0) {
+        const recheck = validateCouponCode(appliedCartCoupon.code, subtotal);
+        discount = recheck.valid ? recheck.discount : 0;
+      }
+      document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
+      document.getElementById('cartDiscount').textContent = `-₹${discount}`;
+      document.getElementById('cartFinalTotal').textContent = `₹${Math.max(0, subtotal - discount)}`;
+    }
+
+    function openCartDrawer() {
+      updateCartUI();
+      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+    }
+
+    // ==================== CHECKOUT FLOW ====================
+    function startDirectBuy(productId, focusCoupon = false) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      checkoutMode = 'direct';
+      directProduct = prod;
+      appliedCheckoutCoupon = null;
+      paymentProofBase64 = "";
+
+      document.getElementById('directQtyBox').classList.remove('hidden');
+      document.getElementById('directQtyInput').value = 1;
+      document.getElementById('checkoutCouponInput').value = '';
+      document.getElementById('checkoutCouponMsg').textContent = '';
+      document.getElementById('customerGmailInput').value = '';
+      document.getElementById('paymentProofInput').value = '';
+      document.getElementById('proofPreviewBox').classList.add('hidden');
+
+      updateCheckoutTotals();
+      goToCheckoutStep(1);
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      if (focusCoupon) {
+        setTimeout(() => document.getElementById('checkoutCouponInput').focus(), 150);
+      }
+    }
+
+    function proceedCartToCheckout() {
+      if (cart.length === 0) {
+        showToast('Cart khaali hai! Pehle product add karein.');
+        return;
+      }
+      closeCartDrawer();
+      checkoutMode = 'cart';
+      appliedCheckoutCoupon = appliedCartCoupon;
+      paymentProofBase64 = "";
+
+      document.getElementById('directQtyBox').classList.add('hidden');
+      document.getElementById('checkoutCouponInput').value = appliedCheckoutCoupon ? appliedCheckoutCoupon.code : '';
+      document.getElementById('checkoutCouponMsg').textContent = appliedCheckoutCoupon ? appliedCheckoutCoupon.message : '';
+      document.getElementById('customerGmailInput').value = '';
+      document.getElementById('paymentProofInput').value = '';
+      document.getElementById('proofPreviewBox').classList.add('hidden');
+
+      updateCheckoutTotals();
+      goToCheckoutStep(1);
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function changeDirectQty(delta) {
+      const inp = document.getElementById('directQtyInput');
+      let val = parseInt(inp.value || '1', 10) + delta;
+      if (val < 1) val = 1;
+      inp.value = val;
+      updateCheckoutTotals();
+    }
+
+    function setDirectQty(val) {
+      document.getElementById('directQtyInput').value = val;
+      updateCheckoutTotals();
+    }
+
+    function getCheckoutItemsAndTotals() {
+      let items = [];
+      if (checkoutMode === 'direct' && directProduct) {
+        const qty = Math.max(1, parseInt(document.getElementById('directQtyInput').value || '1', 10));
+        items = [{ id: directProduct.id, name: directProduct.name, price: directProduct.price, qty }];
+      } else {
+        items = [...cart];
+      }
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      let discount = 0;
+      if (appliedCheckoutCoupon) {
+        const recheck = validateCouponCode(appliedCheckoutCoupon.code, subtotal);
+        discount = recheck.valid ? recheck.discount : 0;
+      }
+      return { items, subtotal, discount, finalTotal: Math.max(0, subtotal - discount) };
+    }
+
+    function updateCheckoutTotals() {
+      const { items, subtotal, discount, finalTotal } = getCheckoutItemsAndTotals();
+      document.getElementById('checkoutItemsPreview').innerHTML = items.map(i => `
+        <div class="flex justify-between text-xs sm:text-sm">
+          <span class="text-white font-semibold">${i.name} <span class="text-indigo-400">×${i.qty}</span></span>
+          <span class="text-gray-300">₹${i.price * i.qty}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('coOriginalPrice').textContent = `₹${subtotal}`;
+      document.getElementById('coDiscountPrice').textContent = `-₹${discount}`;
+      document.getElementById('coFinalPrice').textContent = `₹${finalTotal}`;
+      document.getElementById('step3PayableAmount').textContent = `₹${finalTotal}`;
+    }
+
+    function applyCheckoutCoupon() {
+      const { subtotal } = getCheckoutItemsAndTotals();
+      const code = document.getElementById('checkoutCouponInput').value;
+      const res = validateCouponCode(code, subtotal);
+      const msgEl = document.getElementById('checkoutCouponMsg');
+      msgEl.textContent = res.message;
+      msgEl.className = `text-xs mt-1.5 ${res.valid ? 'text-emerald-400' : 'text-rose-400'}`;
+      appliedCheckoutCoupon = res.valid ? res : null;
+      updateCheckoutTotals();
+    }
+
+    function goToCheckoutStep(step) {
+      [1, 2, 3, 4].forEach(s => {
+        document.getElementById(`checkoutStep${s}`).classList.toggle('hidden', s !== step);
+      });
+      const titles = {
+        1: 'Step 1 of 4 • Select Quantity & Coupon',
+        2: 'Step 2 of 4 • Enter Delivery Gmail',
+        3: 'Step 3 of 4 • UPI Payment & Screenshot Proof',
+        4: 'Step 4 of 4 • Discord Ticket Ready'
+      };
+      document.getElementById('checkoutStepSubtitle').textContent = titles[step];
+      document.getElementById('checkoutProgressBar').style.width = `${step * 25}%`;
+
+      if (step === 3) {
+        const { finalTotal } = getCheckoutItemsAndTotals();
+        document.getElementById('displayUpiId').textContent = settings.upiId;
+        const qrSrc = settings.qrUrl && settings.qrUrl.trim() !== ''
+          ? settings.qrUrl
+          : `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(`upi://pay?pa=${settings.upiId}&pn=${settings.storeName}&am=${finalTotal}&cu=INR`)}`;
+        document.getElementById('displayUpiQr').src = qrSrc;
+      }
+    }
+
+    function isStrictGmail(email) {
+      return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test((email || '').trim());
+    }
+
+    function validateGmailLive() {
+      const val = document.getElementById('customerGmailInput').value;
+      const errEl = document.getElementById('gmailValidationMsg');
+      if (val.length > 0 && !isStrictGmail(val)) {
+        errEl.classList.remove('hidden');
+      } else {
+        errEl.classList.add('hidden');
+      }
+    }
+
+    function validateAndGoStep3() {
+      const gmail = document.getElementById('customerGmailInput').value.trim();
+      if (!isStrictGmail(gmail)) {
+        document.getElementById('gmailValidationMsg').classList.remove('hidden');
+        showToast('❌ Sirf valid @gmail.com address hi allowed hai!');
+        return;
+      }
+      goToCheckoutStep(3);
+    }
+
+    function copyUpiId() {
+      navigator.clipboard.writeText(settings.upiId);
+      showToast('📋 UPI ID copied!');
+    }
+
+    function previewPaymentProof(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        paymentProofBase64 = ev.target.result;
+        document.getElementById('proofPreviewImg').src = paymentProofBase64;
+        document.getElementById('proofPreviewBox').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function sendOrderToDiscordWebhook(orderObj) {
+      if (!settings.webhookUrl || !settings.webhookUrl.startsWith('http')) return;
+      try {
+        const itemsText = orderObj.items.map(i => `• **${i.name}** × ${i.qty} (₹${i.price * i.qty})`).join('\n');
+        const payload = {
+          username: `${settings.storeName} Order Bot`,
+          embeds: [{
+            title: `🛒 NEW ORDER RECEIVED — ${orderObj.orderId}`,
+            color: 5793266,
+            fields: [
+              { name: "📧 Customer Gmail", value: `\`${orderObj.gmail}\``, inline: true },
+              { name: "💰 Paid Amount", value: `**₹${orderObj.finalTotal}**`, inline: true },
+              { name: "🎟️ Coupon Used", value: orderObj.coupon || "None", inline: true },
+              { name: "📦 Ordered Items", value: itemsText, inline: false }
+            ],
+            footer: { text: `${settings.storeName} • Owner: ${settings.ownerName}` },
+            timestamp: new Date().toISOString()
+          }]
+        };
+
+        if (orderObj.proofImage && orderObj.proofImage.startsWith('data:image')) {
+          const res = await fetch(orderObj.proofImage);
+          const blob = await res.blob();
+          const formData = new FormData();
+          payload.embeds[0].image = { url: "attachment://payment_proof.png" };
+          formData.append("payload_json", JSON.stringify(payload));
+          formData.append("file", blob, "payment_proof.png");
+          await fetch(settings.webhookUrl, { method: "POST", body: formData });
+        } else {
+          await fetch(settings.webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+      } catch (err) {
+        console.warn("Webhook notification failed:", err);
+      }
+    }
+
+    async function submitFinalOrder() {
+      if (!paymentProofBase64) {
+        showToast('⚠️ Pehle payment proof screenshot upload karein!');
+        return;
+      }
+
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting Order...';
+
+      const gmail = document.getElementById('customerGmailInput').value.trim().toLowerCase();
+      const { items, subtotal, discount, finalTotal } = getCheckoutItemsAndTotals();
+      const orderId = 'NA-' + Math.floor(100000 + Math.random() * 900000);
+
+      const newOrder = {
+        orderId,
+        gmail,
+        items,
+        subtotal,
+        discount,
+        finalTotal,
+        coupon: appliedCheckoutCoupon ? appliedCheckoutCoupon.code : null,
+        proofImage: paymentProofBase64,
+        createdAt: new Date().toLocaleString('en-IN')
+      };
+
+      orders.unshift(newOrder);
+      if (checkoutMode === 'cart') {
+        cart = [];
+        appliedCartCoupon = null;
+      }
+      saveAllData();
+      updateCartUI();
+
+      await sendOrderToDiscordWebhook(newOrder);
+
+      const itemsLine = items.map(i => `${i.name} (x${i.qty})`).join(', ');
+      lastGeneratedTicketText = [
+        `🎫 NEW ORDER TICKET — ${settings.storeName}`,
+        `• Order ID: ${orderId}`,
+        `• Items: ${itemsLine}`,
+        `• Delivery Gmail: ${gmail}`,
+        `• Amount Paid: ₹${finalTotal}${newOrder.coupon ? ` (Coupon: ${newOrder.coupon})` : ''}`,
+        `• Payment Proof: Uploaded ✅`
+      ].join('\n');
+
+      document.getElementById('ticketSummaryBox').innerHTML = `
+        <p><strong class="text-white">Order ID:</strong> ${orderId}</p>
+        <p><strong class="text-white">Gmail:</strong> ${gmail}</p>
+        <p><strong class="text-white">Items:</strong> ${itemsLine}</p>
+        <p><strong class="text-white">Paid Amount:</strong> <span class="text-emerald-400">₹${finalTotal}</span></p>
+      `;
+
+      try { await navigator.clipboard.writeText(lastGeneratedTicketText); } catch (e) {}
+
+      btn.disabled = false;
+      btn.textContent = 'Submit Payment & Generate Ticket 🚀';
+      goToCheckoutStep(4);
+      showToast('✅ Order submitted & ticket details copied!');
+    }
+
+    function copyTicketSummary() {
+      navigator.clipboard.writeText(lastGeneratedTicketText);
+      showToast('📋 Ticket details copied! Ab Discord channel me paste karein.');
+    }
+
+    // ==================== ADMIN AUTH & CONTROLS (FIXED) ====================
+    function openAdminAuth() {
+      const modal = document.getElementById('adminAuthModal');
+      const input = document.getElementById('adminPasswordInput');
+      const err = document.getElementById('adminAuthError');
+      if (input) input.value = '';
+      if (err) err.classList.add('hidden');
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => { if (input) input.focus(); }, 100);
+    }
+
+    function closeAdminAuth() {
+      document.getElementById('adminAuthModal').classList.add('hidden');
+    }
+
+    function verifyAdminPassword() {
+      const entered = (document.getElementById('adminPasswordInput').value || '').trim();
+      if (entered === ADMIN_PASS) {
+        closeAdminAuth();
+        openAdminDashboard();
+      } else {
+        document.getElementById('adminAuthError').classList.remove('hidden');
+      }
+    }
+
+    function openAdminDashboard() {
+      renderAdminProducts();
+      loadAdminCouponFields();
+      renderAdminOrders();
+      loadAdminSettingsFields();
+      switchAdminTab('products');
+      document.getElementById('adminDashboardModal').classList.remove('hidden');
+    }
+
+    function logoutAdmin() {
+      document.getElementById('adminDashboardModal').classList.add('hidden');
+    }
+
+    function switchAdminTab(tabName) {
+      ['products', 'coupons', 'orders', 'settings'].forEach(t => {
+        document.getElementById(`adminTab-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tabName) {
+          btn.classList.add('border-discord-blurple', 'text-white');
+          btn.classList.remove('border-transparent', 'text-gray-400');
+        } else {
+          btn.classList.remove('border-discord-blurple', 'text-white');
+          btn.classList.add('border-transparent', 'text-gray-400');
+        }
+      });
+    }
+
+    // Admin Products CRUD
+    function handleProductImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { document.getElementById('prodImgUrl').value = ev.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProduct() {
+      const id = document.getElementById('editProductId').value;
+      const name = document.getElementById('prodNameInput').value.trim();
+      const price = parseFloat(document.getElementById('prodPriceInput').value);
+      const badge = document.getElementById('prodBadgeInput').value.trim();
+      const desc = document.getElementById('prodDescInput').value.trim();
+      const image = document.getElementById('prodImgUrl').value.trim() || 'https://cdn-icons-png.flaticon.com/512/5968/5968756.png';
+
+      if (!name || isNaN(price) || price <= 0) {
+        showToast('⚠️ Product name aur valid ₹ price dalein!');
+        return;
+      }
+
+      if (id) {
+        const idx = products.findIndex(p => p.id === id);
+        if (idx !== -1) products[idx] = { id, name, price, badge, desc, image };
+        showToast('✅ Product updated!');
+      } else {
+        products.push({ id: 'prod-' + Date.now(), name, price, badge, desc, image });
+        showToast('✅ New product added!');
+      }
+
+      saveAllData();
+      resetProductForm();
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    function editProduct(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('productFormTitle').textContent = '✏️ Edit Product';
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('prodNameInput').value = p.name;
+      document.getElementById('prodPriceInput').value = p.price;
+      document.getElementById('prodBadgeInput').value = p.badge || '';
+      document.getElementById('prodDescInput').value = p.desc || '';
+      document.getElementById('prodImgUrl').value = p.image;
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      saveAllData();
+      renderProducts();
+      renderAdminProducts();
+      showToast('🗑️ Product deleted.');
+    }
+
+    function resetProductForm() {
+      document.getElementById('productFormTitle').textContent = '➕ Add New Product';
+      document.getElementById('editProductId').value = '';
+      document.getElementById('prodNameInput').value = '';
+      document.getElementById('prodPriceInput').value = '';
+      document.getElementById('prodBadgeInput').value = '';
+      document.getElementById('prodDescInput').value = '';
+      document.getElementById('prodImgUrl').value = '';
+      document.getElementById('prodImgFile').value = '';
+    }
+
+    function renderAdminProducts() {
+      const list = document.getElementById('adminProductsList');
+      list.innerHTML = products.map(p => `
+        <div class="p-3.5 rounded-xl bg-discord-card border border-white/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.image}" class="w-14 h-14 rounded-xl object-cover bg-black shrink-0" />
+            <div class="min-w-0">
+              <h5 class="font-bold text-sm text-white truncate">${p.name}</h5>
+              <p class="text-xs text-emerald-400 font-bold">₹${p.price}</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="editProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold">✏️ Edit</button>
+            <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Admin Coupons
+    function loadAdminCouponFields() {
+      document.getElementById('couponActiveToggle').checked = couponConfig.active;
+      document.getElementById('adminCouponPrefix').value = couponConfig.prefix;
+      document.getElementById('adminCouponMin').value = couponConfig.minDiscount;
+      document.getElementById('adminCouponMax').value = couponConfig.maxDiscount;
+    }
+
+    function saveCouponSettings() {
+      couponConfig = {
+        active: document.getElementById('couponActiveToggle').checked,
+        prefix: document.getElementById('adminCouponPrefix').value.trim().toUpperCase(),
+        minDiscount: Math.max(1, parseInt(document.getElementById('adminCouponMin').value || '10', 10)),
+        maxDiscount: Math.max(1, parseInt(document.getElementById('adminCouponMax').value || '200', 10))
+      };
+      saveAllData();
+      renderStoreBranding();
+      renderProducts();
+      showToast(`✅ Coupon rule saved! Active prefix: ${couponConfig.prefix || 'OFF'}`);
+    }
+
+    // Admin Orders
+    function renderAdminOrders() {
+      const list = document.getElementById('adminOrdersList');
+      if (orders.length === 0) {
+        list.innerHTML = `<p class="text-xs text-gray-400 text-center py-8">Abhi tak koi order submit nahi hua hai.</p>`;
+        return;
+      }
+      list.innerHTML = orders.map(o => `
+        <div class="p-4 rounded-xl bg-discord-card border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white text-sm">${o.orderId}</span>
+              <span class="text-gray-400">${o.createdAt}</span>
+            </div>
+            <p class="text-indigo-300 font-semibold">📧 Gmail: ${o.gmail}</p>
+            <p class="text-gray-300">📦 ${o.items.map(i => `${i.name} ×${i.qty}`).join(', ')}</p>
+            <p class="text-emerald-400 font-bold">💰 Paid: ₹${o.finalTotal} ${o.coupon ? `(Coupon: ${o.coupon})` : ''}</p>
+          </div>
+          ${o.proofImage ? `<a href="${o.proofImage}" target="_blank" class="shrink-0"><img src="${o.proofImage}" alt="Proof" class="w-24 h-24 object-cover rounded-lg border border-white/20" /></a>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function clearAllOrders() {
+      orders = [];
+      saveAllData();
+      renderAdminOrders();
+      showToast('🗑️ Order history cleared.');
+    }
+
+    // Admin Store Settings
+    function loadAdminSettingsFields() {
+      document.getElementById('setStoreName').value = settings.storeName;
+      document.getElementById('setOwnerName').value = settings.ownerName;
+      document.getElementById('setStoreLogoUrl').value = settings.storeLogo;
+      document.getElementById('setDiscordUrl').value = settings.discordUrl;
+      document.getElementById('setUpiId').value = settings.upiId;
+      document.getElementById('setQrUrl').value = settings.qrUrl || '';
+      document.getElementById('setWebhookUrl').value = settings.webhookUrl || '';
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { document.getElementById('setStoreLogoUrl').value = ev.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function handleQrUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { document.getElementById('setQrUrl').value = ev.target.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function saveStoreSettings() {
+      settings = {
+        storeName: document.getElementById('setStoreName').value.trim() || 'NITRO ADDA',
+        ownerName: document.getElementById('setOwnerName').value.trim() || 'MAXX420',
+        storeLogo: document.getElementById('setStoreLogoUrl').value.trim() || defaultSettings.storeLogo,
+        discordUrl: document.getElementById('setDiscordUrl').value.trim() || defaultSettings.discordUrl,
+        upiId: document.getElementById('setUpiId').value.trim() || 'nitroadda@upi',
+        qrUrl: document.getElementById('setQrUrl').value.trim(),
+        webhookUrl: document.getElementById('setWebhookUrl').value.trim()
+      };
+      saveAllData();
+      renderStoreBranding();
+      showToast('✅ Store settings & Webhook saved!');
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStoreBranding();
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
